@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Examen Profesional Adaptativo — Técnico en Informática · CBT Chapa de Mota</title>
+<style>
+/* ── Tokens ── */
+:root{
+  --verde:#1a5c32;--verde-c:#2e7d4f;--verde-s:#e8f5ec;
+  --acento:#f0a500;--negro:#111a14;--gris-o:#3d4a40;
+  --gris-m:#768a7a;--gris-s:#f5f7f5;--blanco:#fff;
+  --borde:#d4e0d7;--rojo:#c0392b;--azul:#2563eb;
+  --f-t:'Georgia',serif;--f-b:'Segoe UI',system-ui,sans-serif;
+  --r:8px;--tr:.2s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{font-family:var(--f-b);color:var(--negro);background:var(--gris-s);min-height:100vh;display:flex;flex-direction:column;}
+
+/* ── Header ── */
+header{background:var(--verde);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+header img{width:52px;height:52px;object-fit:contain;border-radius:50%;background:#fff;padding:3px;}
+.hdr-txt strong{font-size:1rem;font-family:var(--f-t);}
+.hdr-txt span{font-size:.72rem;opacity:.8;display:block;margin-top:1px;}
+.badge{margin-left:auto;background:var(--acento);color:var(--negro);font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap;}
+
+/* ── Main shell ── */
+main{flex:1;max-width:820px;margin:0 auto;width:100%;padding:24px 16px 40px;}
+
+/* ── Cards ── */
+.card{background:var(--blanco);border-radius:12px;border:1px solid var(--borde);padding:32px;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+
+/* ── Pantalla de bienvenida ── */
+#pantalla-bienvenida .titulo{font-family:var(--f-t);font-size:clamp(1.5rem,4vw,2.1rem);color:var(--verde);margin-bottom:12px;line-height:1.2;}
+#pantalla-bienvenida p{color:var(--gris-m);margin-bottom:10px;font-size:.95rem;}
+.instrucciones{background:var(--verde-s);border:1px solid var(--borde);border-radius:var(--r);padding:18px 20px;margin:20px 0;}
+.instrucciones h3{font-size:.85rem;font-weight:700;color:var(--verde);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.instrucciones ul{padding-left:18px;}
+.instrucciones li{font-size:.875rem;color:var(--gris-o);margin-bottom:6px;}
+.modulos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:20px 0;}
+.mod-chip{background:var(--verde-s);border:1px solid var(--borde);border-radius:var(--r);padding:10px 14px;font-size:.8rem;color:var(--verde);font-weight:600;}
+.mod-chip span{display:block;font-size:.75rem;color:var(--gris-m);font-weight:400;margin-top:2px;}
+
+/* ── Input nombre ── */
+.input-nombre{width:100%;padding:11px 14px;border:1.5px solid var(--borde);border-radius:var(--r);font-size:1rem;font-family:var(--f-b);outline:none;transition:border-color var(--tr);}
+.input-nombre:focus{border-color:var(--verde-c);box-shadow:0 0 0 3px rgba(46,125,79,.1);}
+
+/* ── Botón primario ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:var(--r);font-size:.9rem;font-weight:700;cursor:pointer;border:none;transition:all var(--tr);}
+.btn-verde{background:var(--verde);color:#fff;}
+.btn-verde:hover{background:var(--verde-c);transform:translateY(-1px);box-shadow:0 4px 14px rgba(26,92,50,.3);}
+.btn-verde:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-acento{background:var(--acento);color:var(--negro);}
+.btn-acento:hover{background:#d99200;transform:translateY(-1px);}
+.btn-sm{padding:8px 16px;font-size:.8rem;}
+.btn-outline{background:transparent;border:1.5px solid var(--borde);color:var(--gris-o);}
+.btn-outline:hover{border-color:var(--verde);color:var(--verde);}
+
+/* ── Barra de progreso ── */
+.progress-wrap{margin-bottom:24px;}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.progress-label{font-size:.8rem;color:var(--gris-m);font-weight:600;}
+.progress-pct{font-size:.8rem;font-weight:700;color:var(--verde);}
+.progress-bar{height:8px;background:var(--borde);border-radius:20px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--verde),var(--verde-c));border-radius:20px;transition:width .5s ease;}
+
+/* ── Info de nivel ── */
+.nivel-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.chip{padding:5px 14px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.04em;}
+.chip-basico{background:#fff3cd;color:#856404;}
+.chip-intermedio{background:#cfe2ff;color:#084298;}
+.chip-avanzado{background:#d1e7dd;color:#0a3622;}
+.chip-activo{outline:2px solid currentColor;outline-offset:2px;}
+
+/* ── Cabecera pregunta ── */
+.q-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px;}
+.q-meta{display:flex;flex-direction:column;gap:4px;}
+.q-num{font-size:.75rem;color:var(--gris-m);font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+.q-modulo{font-size:.75rem;color:var(--verde-c);font-weight:600;}
+.q-dificultad{font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:700;}
+.dif-facil{background:#d1fae5;color:#065f46;}
+.dif-media{background:#fef3c7;color:#92400e;}
+.dif-dificil{background:#fee2e2;color:#991b1b;}
+
+/* ── Enunciado ── */
+.q-enunciado{font-size:1.05rem;color:var(--negro);margin-bottom:22px;line-height:1.6;font-weight:500;}
+.q-hint{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 14px;font-size:.83rem;color:#92400e;margin-bottom:16px;display:none;}
+.q-hint.visible{display:block;}
+
+/* ── Opciones ── */
+.opciones{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.opcion{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--borde);border-radius:var(--r);cursor:pointer;transition:all var(--tr);user-select:none;}
+.opcion:hover:not(.bloqueada){border-color:var(--verde-c);background:var(--verde-s);}
+.opcion.seleccionada{border-color:var(--verde);background:var(--verde-s);}
+.opcion.correcta{border-color:#059669;background:#d1fae5;}
+.opcion.incorrecta{border-color:var(--rojo);background:#fee2e2;}
+.opcion.correcta-ref{border-color:#059669;background:#f0fdf4;border-style:dashed;}
+.opcion.bloqueada{cursor:default;pointer-events:none;}
+.opcion-letra{width:28px;height:28px;border-radius:50%;border:2px solid var(--borde);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--gris-m);flex-shrink:0;transition:all var(--tr);}
+.opcion.seleccionada .opcion-letra{border-color:var(--verde);color:var(--verde);}
+.opcion.correcta .opcion-letra{border-color:#059669;background:#059669;color:#fff;}
+.opcion.incorrecta .opcion-letra{border-color:var(--rojo);background:var(--rojo);color:#fff;}
+.opcion-texto{font-size:.92rem;color:var(--gris-o);line-height:1.5;}
+
+/* ── Retroalimentación ── */
+.retroalimentacion{border-radius:var(--r);padding:14px 18px;margin-bottom:20px;font-size:.88rem;line-height:1.6;display:none;}
+.retroalimentacion.visible{display:block;}
+.retro-correcto{background:#d1fae5;border:1px solid #6ee7b7;color:#065f46;}
+.retro-incorrecto{background:#fee2e2;border:1px solid #fca5a5;color:#7f1d1d;}
+.retro-icono{font-weight:800;margin-right:6px;}
+
+/* ── Acciones pregunta ── */
+.q-acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.pista-btn{font-size:.8rem;color:var(--gris-m);background:none;border:1px solid var(--borde);border-radius:6px;padding:6px 12px;cursor:pointer;transition:all var(--tr);}
+.pista-btn:hover{border-color:var(--acento);color:var(--acento);}
+
+/* ── Mini distribución bayesiana ── */
+.bayes-panel{margin-top:20px;padding:14px 16px;background:var(--gris-s);border-radius:var(--r);border:1px solid var(--borde);}
+.bayes-title{font-size:.72rem;font-weight:700;color:var(--gris-m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;}
+.bayes-bars{display:flex;flex-direction:column;gap:6px;}
+.bayes-row{display:flex;align-items:center;gap:8px;}
+.bayes-lbl{font-size:.75rem;color:var(--gris-o);width:80px;flex-shrink:0;}
+.bayes-track{flex:1;height:10px;background:var(--borde);border-radius:10px;overflow:hidden;}
+.bayes-fill{height:100%;border-radius:10px;transition:width .6s ease;}
+.fill-basico{background:#f59e0b;}
+.fill-intermedio{background:#3b82f6;}
+.fill-avanzado{background:#10b981;}
+.bayes-pct{font-size:.72rem;font-weight:700;color:var(--gris-o);width:34px;text-align:right;}
+
+/* ── Pantalla de resultados ── */
+#pantalla-resultado{display:none;}
+.resultado-hero{text-align:center;padding:28px 0 20px;}
+.resultado-nivel-badge{display:inline-block;padding:8px 24px;border-radius:24px;font-weight:800;font-size:1rem;margin-bottom:12px;}
+.nivel-basico-b{background:#fef3c7;color:#92400e;}
+.nivel-intermedio-b{background:#dbeafe;color:#1e3a8a;}
+.nivel-avanzado-b{background:#d1fae5;color:#064e3b;}
+.resultado-titulo{font-family:var(--f-t);font-size:1.8rem;color:var(--negro);margin-bottom:6px;}
+.resultado-subtitulo{color:var(--gris-m);font-size:.95rem;}
+
+/* Marcador circular */
+.score-ring-wrap{display:flex;justify-content:center;margin:24px 0;}
+.score-ring{position:relative;width:130px;height:130px;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-ring-num strong{font-size:1.8rem;font-family:var(--f-t);color:var(--verde);}
+.score-ring-num span{font-size:.7rem;color:var(--gris-m);font-weight:600;}
+
+/* Grids de resultado */
+.resultado-grids{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;}
+.res-card{background:var(--gris-s);border-radius:var(--r);border:1px solid var(--borde);padding:18px;}
+.res-card h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;}
+.res-card-verde h4{color:var(--verde-c);}
+.res-card-roja h4{color:#b91c1c;}
+.res-modulo{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--borde);font-size:.85rem;}
+.res-modulo:last-child{border-bottom:none;}
+.res-modulo-pct{font-weight:700;}
+.res-pct-verde{color:var(--verde);}
+.res-pct-amarillo{color:#d97706;}
+.res-pct-rojo{color:var(--rojo);}
+
+/* Barra de módulo en resultado */
+.modulo-barra-wrap{margin-bottom:14px;}
+.modulo-barra-label{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px;}
+.modulo-barra-track{height:10px;background:var(--borde);border-radius:10px;overflow:hidden;}
+.modulo-barra-fill{height:100%;border-radius:10px;}
+
+/* Recomendaciones */
+.recom-list{margin-top:0;}
+.recom-item{padding:10px 0;border-bottom:1px solid var(--borde);font-size:.86rem;color:var(--gris-o);}
+.recom-item:last-child{border-bottom:none;}
+.recom-item strong{color:var(--negro);}
+
+/* Detalle preguntas */
+.detalle-toggle{font-size:.8rem;color:var(--verde-c);cursor:pointer;background:none;border:none;font-weight:600;margin-top:12px;padding:0;}
+.detalle-toggle:hover{text-decoration:underline;}
+.detalle-lista{display:none;margin-top:12px;}
+.detalle-lista.abierta{display:block;}
+.detalle-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--borde);font-size:.82rem;}
+.detalle-row:last-child{border-bottom:none;}
+.detalle-icono{flex-shrink:0;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;}
+.d-ok{background:#d1fae5;color:#065f46;}
+.d-err{background:#fee2e2;color:#991b1b;}
+.detalle-texto{flex:1;color:var(--gris-o);}
+
+/* Confianza */
+.confianza-wrap{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;background:var(--verde-s);border-radius:var(--r);}
+.confianza-icono{font-size:1.4rem;}
+.confianza-txt strong{font-size:.88rem;display:block;}
+.confianza-txt span{font-size:.78rem;color:var(--gris-m);}
+
+/* Responsive */
+@media(max-width:580px){
+  .resultado-grids{grid-template-columns:1fr;}
+  .card{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.jpeg" alt="Logo CBT Chapa de Mota" onerror="this.style.display='none'"/>
+  <div class="hdr-txt">
+    <strong>CBT Chapa de Mota</strong>
+    <span>Examen Profesional Adaptativo · Técnico en Informática</span>
+  </div>
+  <span class="badge" id="hdr-badge">Preparación</span>
+</header>
+
+<main>
+
+  <!-- ══ PANTALLA 1: BIENVENIDA ══ -->
+  <div id="pantalla-bienvenida" class="card">
+    <h1 class="titulo">Simulador de Examen Profesional</h1>
+    <p>Este sistema <strong>adapta las preguntas en tiempo real</strong> según tus respuestas, usando un modelo bayesiano que estima tu nivel de dominio en cada módulo de la carrera.</p>
+
+    <div class="instrucciones">
+      <h3>¿Cómo funciona?</h3>
+      <ul>
+        <li>El sistema parte de un nivel neutral y ajusta la dificultad conforme respondes.</li>
+        <li>Cada pregunta se selecciona para darte la mayor información posible sobre tu dominio.</li>
+        <li>Tienes hasta <strong>50 preguntas</strong>; el examen puede terminar antes si el sistema alcanza confianza suficiente.</li>
+        <li>Al final recibirás un diagnóstico detallado con puntos fuertes y áreas a reforzar.</li>
+        <li>Puedes pedir una pista en cualquier momento, pero se registrará que la usaste.</li>
+      </ul>
+    </div>
+
+    <p style="font-size:.88rem;color:var(--gris-m);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;">Módulos evaluados</p>
+    <div class="modulos-grid">
+      <div class="mod-chip">📐 Módulo I<span>Programación estructurada y BD simples</span></div>
+      <div class="mod-chip">🧩 Módulo II<span>POO y bases de datos avanzadas</span></div>
+      <div class="mod-chip">🌐 Módulo III<span>Aplicaciones web, móviles y e-learning</span></div>
+      <div class="mod-chip">⚙️ Módulo IV<span>SO, servicios y comercio electrónico</span></div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <label style="font-size:.82rem;font-weight:700;color:var(--gris-o);display:block;margin-bottom:8px;">Tu nombre (opcional)</label>
+      <input id="input-nombre" class="input-nombre" type="text" placeholder="Ej. María García López" maxlength="60"/>
+      <button class="btn btn-verde" style="margin-top:16px;width:100%;justify-content:center;font-size:1rem;" onclick="iniciarExamen()">
+        Comenzar examen →
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ PANTALLA 2: PREGUNTA ══ -->
+  <div id="pantalla-pregunta" style="display:none;">
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label" id="prog-label">Pregunta 1 de 50</span>
+        <span class="progress-pct" id="prog-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="nivel-chips" id="nivel-chips">
+      <span class="chip chip-basico" id="chip-basico">Básico</span>
+      <span class="chip chip-intermedio" id="chip-inter">Intermedio</span>
+      <span class="chip chip-avanzado" id="chip-avanz">Avanzado</span>
+    </div>
+
+    <div class="card">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-num" id="q-num">Pregunta 1</span>
+          <span class="q-modulo" id="q-modulo">Módulo I</span>
+        </div>
+        <span class="q-dificultad" id="q-dif">Media</span>
+      </div>
+
+      <p class="q-enunciado" id="q-enunciado"></p>
+
+      <div class="q-hint" id="q-hint"></div>
+
+      <div class="opciones" id="q-opciones"></div>
+
+      <div class="retroalimentacion" id="q-retro"></div>
+
+      <div class="q-acciones">
+        <button class="pista-btn" id="btn-pista" onclick="mostrarPista()">💡 Ver pista</button>
+        <button class="btn btn-verde" id="btn-confirmar" onclick="confirmarRespuesta()" disabled>Confirmar respuesta</button>
+        <button class="btn btn-acento" id="btn-siguiente" onclick="siguientePregunta()" style="display:none;">Siguiente →</button>
+      </div>
+
+      <div class="bayes-panel" id="bayes-panel">
+        <div class="bayes-title">📊 Estimación de dominio (bayesiana)</div>
+        <div class="bayes-bars">
+          <div class="bayes-row"><span class="bayes-lbl">Básico</span><div class="bayes-track"><div class="bayes-fill fill-basico" id="bar-basico" style="width:33%"></div></div><span class="bayes-pct" id="pct-basico">33%</span></div>
+          <div class="bayes-row"><span class="bayes-lbl">Intermedio</span><div class="bayes-track"><div class="bayes-fill fill-intermedio" id="bar-inter" style="width:33%"></div></div><span class="bayes-pct" id="pct-inter">33%</span></div>
+          <div class="bayes-row"><span class="bayes-lbl">Avanzado</span><div class="bayes-track"><div class="bayes-fill fill-avanzado" id="bar-avanz" style="width:34%"></div></div><span class="bayes-pct" id="pct-avanz">34%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PANTALLA 3: RESULTADO ══ -->
+  <div id="pantalla-resultado" class="card">
+    <div class="resultado-hero">
+      <div class="resultado-nivel-badge" id="res-nivel-badge">Nivel Intermedio</div>
+      <h2 class="resultado-titulo" id="res-titulo">¡Examen completado!</h2>
+      <p class="resultado-subtitulo" id="res-nombre"></p>
+    </div>
+
+    <div class="score-ring-wrap">
+      <div class="score-ring">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <circle cx="65" cy="65" r="55" fill="none" stroke="#e5e7eb" stroke-width="12"/>
+          <circle id="score-arc" cx="65" cy="65" r="55" fill="none" stroke="#1a5c32" stroke-width="12"
+                  stroke-dasharray="345.4" stroke-dashoffset="345.4" stroke-linecap="round"/>
+        </svg>
+        <div class="score-ring-num">
+          <strong id="score-num">0%</strong>
+          <span>Puntaje</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="confianza-nota" class="confianza-wrap">
+      <span class="confianza-icono">🔬</span>
+      <div class="confianza-txt">
+        <strong id="confianza-txt-titulo">Diagnóstico con alta confianza</strong>
+        <span id="confianza-txt-sub">El sistema alcanzó certeza suficiente para emitir este diagnóstico.</span>
+      </div>
+    </div>
+
+    <!-- Barras por módulo -->
+    <div style="margin-top:28px;">
+      <h3 style="font-family:var(--f-t);font-size:1.15rem;margin-bottom:16px;">Rendimiento por módulo</h3>
+      <div id="modulos-barras"></div>
+    </div>
+
+    <div class="resultado-grids" id="res-grids">
+      <div class="res-card res-card-verde" id="res-fortalezas">
+        <h4>✅ Puntos fuertes</h4>
+      </div>
+      <div class="res-card res-card-roja" id="res-mejorar">
+        <h4>📌 Áreas a reforzar</h4>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <h3 style="font-family:var(--f-t);font-size:1.1rem;margin-bottom:12px;">💡 Recomendaciones pedagógicas</h3>
+      <div id="res-recomendaciones" class="recom-list"></div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <h3 style="font-family:var(--f-t);font-size:1.1rem;">Historial de preguntas</h3>
+      <button class="detalle-toggle" onclick="toggleDetalle()">Ver detalle de respuestas ▼</button>
+      <div class="detalle-lista" id="detalle-lista"></div>
+    </div>
+
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn btn-verde" onclick="reiniciar()">🔄 Nuevo intento</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Imprimir reporte</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ════════════════════════════════════════════
+   BANCO DE PREGUNTAS — 50 ítems
+   Módulos: M1, M2, M3, M4
+   Dificultad b: −1.5 (fácil), 0 (media), 1.5 (difícil)
+   ════════════════════════════════════════════ */
+const BANCO = [
+  // ── Módulo I: Programación estructurada y BD simples ──
+  {id:1,mod:"M1",modNom:"Módulo I · Prog. Estructurada",b:-1.5,m:4,
+   enunciado:"¿Qué es un algoritmo en programación?",
+   ops:["Una secuencia ordenada de pasos para resolver un problema","Un tipo especial de variable","Un lenguaje de programación de alto nivel","Un error en el código fuente"],
+   correcta:0,
+   pista:"Piensa en una receta de cocina: pasos ordenados para lograr un resultado.",
+   retro:"Un algoritmo es una secuencia finita y ordenada de instrucciones o pasos para resolver un problema o realizar una tarea. Es la base de cualquier programa."},
+
+  {id:2,mod:"M1",modNom:"Módulo I · Prog. Estructurada",b:-1.5,m:4,
+   enunciado:"¿Cuál de los siguientes es un ejemplo de estructura de control condicional en programación estructurada?",
+   ops:["for","while","if...else","función"],
+   correcta:2,
+   pista:"Las estructuras condicionales permiten ejecutar bloques distintos según una condición.",
+   retro:"'if...else' es la estructura condicional por excelencia: ejecuta un bloque si la condición es verdadera y otro si es falsa. 'for' y 'while' son estructuras de repetición (ciclos)."},
+
+  {id:3,mod:"M1",modNom:"Módulo I · Prog. Estructurada",b:-1.5,m:4,
+   enunciado:"¿Para qué sirve un diagrama de flujo?",
+   ops:["Para diseñar la apariencia visual de una aplicación","Para representar gráficamente los pasos de un algoritmo","Para administrar una base de datos","Para cifrar información sensible"],
+   correcta:1,
+   pista:"Un diagrama de flujo usa figuras geométricas y flechas.",
+   retro:"El diagrama de flujo representa visualmente los pasos de un algoritmo mediante figuras estandarizadas: óvalo (inicio/fin), rectángulo (proceso), rombo (decisión) y paralelogramo (entrada/salida)."},
+
+  {id:4,mod:"M1",modNom:"Módulo I · Prog. Estructurada",b:0,m:4,
+   enunciado:"En programación estructurada, ¿qué es una variable?",
+   ops:["Un ciclo que se repite indefinidamente","Un espacio en memoria que almacena un valor modificable","Una función sin parámetros","Una línea de comentario en el código"],
+   correcta:1,
+   pista:"La palabra clave es 'espacio en memoria' y que su valor puede cambiar durante la ejecución.",
+   retro:"Una variable es un espacio en la memoria RAM con un nombre simbólico que almacena un dato. Su valor puede cambiar durante la ejecución del programa, a diferencia de una constante."},
+
+  {id:5,mod:"M1",modNom:"Módulo I · Prog. Estructurada",b:0,m:4,
+   enunciado:"¿Cuál estructura de repetición es más adecuada cuando no se conoce de antemano el número de iteraciones?",
+   ops:["for","do...while solo","while o do...while","switch"],
+   correcta:2,
+   pista:"Cuando no sabes cuántas veces se repite, necesitas una condición de parada dinámica.",
+   retro:"'while' y 'do...while' son ideales cuando el número de repeticiones depende de una condición que se evalúa en tiempo de ejecución. 'for' es mejor cuando se conoce el número exacto de iteraciones."},
+
+  {id:6,mod:"M1",modNom:"Módulo I · Prog. Estructurada",b:0,m:4,
+   enunciado:"¿Qué es el pseudocódigo?",
+   ops:["Un código compilable directamente por el procesador","Una representación en lenguaje natural estructurado de un algoritmo","Un lenguaje para diseñar bases de datos","Un sistema de cifrado de programas"],
+   correcta:1,
+   pista:"El pseudo (falso) código no es código ejecutable; se usa para planear.",
+   retro:"El pseudocódigo es una descripción de un algoritmo usando convenciones de lenguaje natural y estructuras de control, sin seguir la sintaxis exacta de ningún lenguaje de programación. Facilita el diseño antes de codificar."},
+
+  {id:7,mod:"M1",modNom:"Módulo I · BD Simples",b:-1.5,m:4,
+   enunciado:"¿Qué es una base de datos relacional?",
+   ops:["Un archivo de texto con datos separados por comas","Un conjunto de tablas relacionadas entre sí mediante llaves","Un programa para gestionar contraseñas","Un tipo de diagrama de flujo"],
+   correcta:1,
+   pista:"La palabra clave es 'tablas' y 'llaves' (primary key, foreign key).",
+   retro:"Una base de datos relacional organiza los datos en tablas (entidades), relacionadas entre sí mediante llaves primarias y foráneas. SQL es el lenguaje estándar para manipularlas."},
+
+  {id:8,mod:"M1",modNom:"Módulo I · BD Simples",b:0,m:4,
+   enunciado:"¿Cuál instrucción SQL se usa para obtener registros de una tabla?",
+   ops:["INSERT INTO","UPDATE","SELECT ... FROM","DELETE FROM"],
+   correcta:2,
+   pista:"Para 'seleccionar' o leer datos de una tabla...",
+   retro:"'SELECT ... FROM' es el comando DML para consultar datos. 'INSERT INTO' agrega registros, 'UPDATE' los modifica y 'DELETE FROM' los elimina."},
+
+  {id:9,mod:"M1",modNom:"Módulo I · BD Simples",b:0,m:4,
+   enunciado:"¿Qué es una llave primaria (Primary Key) en una tabla?",
+   ops:["Un campo que puede tener valores repetidos","Un campo o conjunto de campos que identifica de forma única cada registro","Un índice para acelerar búsquedas por nombre","Un campo opcional que no acepta NULL"],
+   correcta:1,
+   pista:"La llave primaria garantiza unicidad en la tabla.",
+   retro:"La llave primaria (PK) identifica de manera única cada fila de una tabla. No puede contener valores nulos (NULL) ni repetidos. Puede ser un campo simple o una combinación de campos (clave compuesta)."},
+
+  {id:10,mod:"M1",modNom:"Módulo I · BD Simples",b:1.5,m:4,
+   enunciado:"¿Cuál es la diferencia entre DDL y DML en SQL?",
+   ops:["DDL gestiona usuarios y DML gestiona permisos","DDL define la estructura (CREATE, ALTER, DROP) y DML manipula los datos (SELECT, INSERT, UPDATE, DELETE)","DDL es para bases de datos locales y DML para remotas","No hay diferencia; son sinónimos"],
+   correcta:1,
+   pista:"DDL = Data Definition Language; DML = Data Manipulation Language.",
+   retro:"DDL (Data Definition Language) contiene comandos que definen la estructura: CREATE TABLE, ALTER TABLE, DROP TABLE. DML (Data Manipulation Language) manipula los datos: SELECT, INSERT, UPDATE, DELETE."},
+
+  // ── Módulo II: POO y BD avanzadas ──
+  {id:11,mod:"M2",modNom:"Módulo II · POO",b:-1.5,m:4,
+   enunciado:"¿Qué es una clase en Programación Orientada a Objetos (POO)?",
+   ops:["Una función que devuelve un objeto","Una plantilla o molde que define atributos y métodos de un tipo de objeto","Un tipo de ciclo especial","Un archivo de configuración del sistema"],
+   correcta:1,
+   pista:"Piensa en un molde de galletas: la clase es el molde, los objetos son las galletas.",
+   retro:"Una clase es una plantilla que define los atributos (datos) y métodos (comportamientos) comunes a todos los objetos de ese tipo. Los objetos son instancias concretas de una clase."},
+
+  {id:12,mod:"M2",modNom:"Módulo II · POO",b:-1.5,m:4,
+   enunciado:"¿Cuál de los cuatro pilares de la POO permite reutilizar código de una clase en otra?",
+   ops:["Encapsulamiento","Abstracción","Herencia","Polimorfismo"],
+   correcta:2,
+   pista:"'Heredar' significa recibir características de un 'padre'.",
+   retro:"La herencia permite que una clase (hija) adquiera atributos y métodos de otra clase (padre), facilitando la reutilización de código. El encapsulamiento protege los datos internos, la abstracción oculta complejidad y el polimorfismo permite que el mismo método tenga comportamientos distintos."},
+
+  {id:13,mod:"M2",modNom:"Módulo II · POO",b:0,m:4,
+   enunciado:"¿Qué significa encapsulamiento en POO?",
+   ops:["Ejecutar el mismo método en clases diferentes con resultados distintos","Ocultar los detalles internos de un objeto y exponer sólo lo necesario","Permitir que una clase herede de múltiples padres","Convertir datos en formato binario"],
+   correcta:1,
+   pista:"El encapsulamiento se relaciona con modificadores de acceso como private, public y protected.",
+   retro:"El encapsulamiento oculta el estado interno de un objeto (atributos privados) y controla el acceso mediante métodos públicos (getters/setters). Esto protege la integridad de los datos y reduce el acoplamiento."},
+
+  {id:14,mod:"M2",modNom:"Módulo II · POO",b:0,m:4,
+   enunciado:"¿Qué es un constructor en POO?",
+   ops:["Un método que destruye un objeto al final de su vida","Un método especial que inicializa un objeto cuando se crea","Una clase abstracta sin implementación","Un modificador de acceso"],
+   correcta:1,
+   pista:"Se llama automáticamente cuando usas 'new NombreClase()'.",
+   retro:"El constructor es un método especial con el mismo nombre de la clase que se ejecuta automáticamente al instanciar un objeto (con 'new'). Su función es inicializar los atributos del objeto."},
+
+  {id:15,mod:"M2",modNom:"Módulo II · POO",b:1.5,m:4,
+   enunciado:"¿Qué diferencia existe entre una clase abstracta y una interfaz?",
+   ops:["No hay diferencia, son equivalentes","La clase abstracta puede tener métodos con implementación; la interfaz solo declara firmas (en lenguajes tradicionales)","La interfaz puede instanciarse directamente; la clase abstracta no","La clase abstracta solo puede heredarse una vez"],
+   correcta:1,
+   pista:"Una interfaz define el 'qué'; la clase abstracta puede definir parcialmente el 'cómo'.",
+   retro:"Una clase abstracta puede tener métodos con implementación y sin ella, y puede tener atributos. Una interfaz (en Java/C# tradicional) solo declara firmas de métodos que las clases implementadoras deben definir. Ambas no se pueden instanciar directamente."},
+
+  {id:16,mod:"M2",modNom:"Módulo II · BD Avanzadas",b:0,m:4,
+   enunciado:"¿Qué es una llave foránea (Foreign Key)?",
+   ops:["Una llave que identifica registros duplicados","Un campo que referencia la llave primaria de otra tabla, estableciendo una relación","Una contraseña para acceder a la base de datos","Un índice creado automáticamente por el motor de BD"],
+   correcta:1,
+   pista:"'Foránea' = viene de otra tabla. Establece la relación entre tablas.",
+   retro:"La llave foránea (FK) es un campo en una tabla que apunta a la llave primaria de otra tabla, implementando la relación entre ambas. Garantiza la integridad referencial: no se puede insertar un valor en la FK que no exista en la PK referenciada."},
+
+  {id:17,mod:"M2",modNom:"Módulo II · BD Avanzadas",b:0,m:4,
+   enunciado:"¿Cuál es el propósito de la normalización de bases de datos?",
+   ops:["Aumentar el tamaño de las tablas para mayor rendimiento","Reducir la redundancia y asegurar la integridad de los datos","Cifrar los datos sensibles en las tablas","Permitir que la BD funcione sin servidor"],
+   correcta:1,
+   pista:"Normalizar evita que el mismo dato se repita en múltiples lugares.",
+   retro:"La normalización organiza las tablas de una BD para reducir la redundancia de datos y prevenir anomalías de inserción, actualización y eliminación. Las formas normales (1FN, 2FN, 3FN) establecen criterios progresivos de organización."},
+
+  {id:18,mod:"M2",modNom:"Módulo II · BD Avanzadas",b:1.5,m:4,
+   enunciado:"¿Qué hace una transacción en SQL y qué garantizan las propiedades ACID?",
+   ops:["Una transacción es solo un SELECT múltiple; ACID significa: Autónomo, Cifrado, Integro, Distribuido","Una transacción agrupa operaciones SQL que se ejecutan como unidad; ACID garantiza: Atomicidad, Consistencia, Aislamiento, Durabilidad","Una transacción es un tipo de índice; ACID es un protocolo de red","Una transacción elimina duplicados; ACID es un estándar de cifrado"],
+   correcta:1,
+   pista:"ACID = Atomicidad, Consistencia, Aislamiento (Isolation), Durabilidad.",
+   retro:"Una transacción agrupa varias operaciones SQL que deben completarse todas o ninguna (con COMMIT o ROLLBACK). ACID: Atomicidad (todo o nada), Consistencia (BD siempre válida), Aislamiento (transacciones independientes), Durabilidad (cambios confirmados persisten)."},
+
+  {id:19,mod:"M2",modNom:"Módulo II · BD Avanzadas",b:1.5,m:4,
+   enunciado:"¿Qué es un ORM (Object-Relational Mapping)?",
+   ops:["Un sistema operativo para bases de datos","Una herramienta que mapea objetos de POO a tablas relacionales, evitando SQL manual","Un protocolo de transferencia de datos entre BD","Un tipo de diagrama entidad-relación"],
+   correcta:1,
+   pista:"Hibernate (Java), Entity Framework (.NET) y SQLAlchemy (Python) son ejemplos de ORM.",
+   retro:"Un ORM es una técnica que permite interactuar con una base de datos relacional usando el paradigma de objetos, sin escribir SQL directamente. Mapea clases a tablas y objetos a registros. Ejemplos: Hibernate, Sequelize, SQLAlchemy."},
+
+  // ── Módulo III: Web, Móvil, e-Learning ──
+  {id:20,mod:"M3",modNom:"Módulo III · Desarrollo Web",b:-1.5,m:4,
+   enunciado:"¿Cuál es la función principal de HTML en una página web?",
+   ops:["Definir el estilo visual (colores, tamaños, fuentes)","Definir la estructura y el contenido de la página","Gestionar la lógica del servidor","Administrar la base de datos del sitio"],
+   correcta:1,
+   pista:"HTML = HyperText Markup Language. El 'ML' indica que define la estructura mediante etiquetas.",
+   retro:"HTML define la estructura y el contenido semántico de una página web mediante etiquetas (tags). CSS se encarga del estilo visual y JavaScript de la interactividad y la lógica del lado del cliente."},
+
+  {id:21,mod:"M3",modNom:"Módulo III · Desarrollo Web",b:-1.5,m:4,
+   enunciado:"¿Qué hace la instrucción CSS 'display: flex'?",
+   ops:["Oculta el elemento de la página","Convierte el contenedor en un contenedor flexible para alinear elementos","Fija el elemento en una posición absoluta","Cambia el color de fondo del elemento"],
+   correcta:1,
+   pista:"Flexbox facilita la distribución y alineación de elementos en un eje principal.",
+   retro:"'display: flex' activa el modelo de caja flexible (Flexbox) en el contenedor, permitiendo distribuir y alinear los elementos hijos de forma eficiente en un eje principal (row o column) sin usar flotadores ni posicionamiento absoluto."},
+
+  {id:22,mod:"M3",modNom:"Módulo III · Desarrollo Web",b:0,m:4,
+   enunciado:"¿Cuál es la diferencia entre GET y POST en HTTP?",
+   ops:["GET es para bases de datos y POST es para archivos","GET envía datos en la URL (visible); POST los envía en el cuerpo de la solicitud (más seguro para datos sensibles)","GET es más rápido que POST siempre","No hay diferencia funcional"],
+   correcta:1,
+   pista:"Piensa en dónde aparecen los datos: ¿en la barra de dirección o no?",
+   retro:"GET envía parámetros en la URL (visible, almacenable, limitado en tamaño). POST envía los datos en el cuerpo de la solicitud HTTP (no visible en URL, sin límite de tamaño). Para datos sensibles como contraseñas, siempre se usa POST."},
+
+  {id:23,mod:"M3",modNom:"Módulo III · Desarrollo Web",b:0,m:4,
+   enunciado:"¿Qué es el DOM (Document Object Model)?",
+   ops:["Un motor de base de datos para aplicaciones web","Una representación en árbol del documento HTML que JavaScript puede manipular","Un protocolo de seguridad para sitios HTTPS","Un framework de JavaScript para interfaces de usuario"],
+   correcta:1,
+   pista:"JavaScript usa el DOM para modificar dinámicamente el contenido de la página sin recargarla.",
+   retro:"El DOM es la representación jerárquica (árbol) del documento HTML que el navegador crea en memoria. JavaScript puede acceder y modificar este árbol para cambiar contenido, estilos y estructura dinámicamente sin recargar la página."},
+
+  {id:24,mod:"M3",modNom:"Módulo III · Desarrollo Web",b:1.5,m:4,
+   enunciado:"¿Qué es una API REST y cuál es su característica principal de sin estado (stateless)?",
+   ops:["Una base de datos en la nube; sin estado significa que no guarda datos","Una interfaz para comunicación cliente-servidor mediante HTTP; sin estado significa que cada solicitud contiene toda la información necesaria, sin depender de solicitudes anteriores","Un framework de JavaScript; sin estado se refiere a variables no declaradas","Un protocolo de cifrado; sin estado indica que no usa cookies"],
+   correcta:1,
+   pista:"REST = Representational State Transfer. Stateless es uno de sus principios fundamentales.",
+   retro:"REST es un estilo arquitectónico para APIs web que usa HTTP y sus métodos (GET, POST, PUT, DELETE). 'Stateless' significa que el servidor no guarda el estado del cliente entre solicitudes; cada petición es independiente y autosuficiente. Esto mejora la escalabilidad."},
+
+  {id:25,mod:"M3",modNom:"Módulo III · Aplicaciones Móviles",b:-1.5,m:4,
+   enunciado:"¿Cuál es la diferencia principal entre una app nativa y una app híbrida?",
+   ops:["Las apps nativas son gratuitas; las híbridas son de pago","Las apps nativas se desarrollan específicamente para un SO (iOS/Android); las híbridas usan tecnologías web y corren en múltiples plataformas","Las apps nativas no requieren internet; las híbridas siempre lo requieren","No hay diferencia real en el rendimiento"],
+   correcta:1,
+   pista:"'Nativa' = lenguaje propio del SO (Swift, Kotlin). 'Híbrida' = HTML/JS empaquetado.",
+   retro:"Apps nativas: desarrolladas con el lenguaje oficial del SO (Swift/Obj-C para iOS, Kotlin/Java para Android); acceso total al hardware y mayor rendimiento. Apps híbridas: usan HTML, CSS y JS con frameworks como Ionic o React Native; un solo código base para múltiples plataformas."},
+
+  {id:26,mod:"M3",modNom:"Módulo III · Aplicaciones Móviles",b:0,m:4,
+   enunciado:"¿Qué es el diseño responsivo (responsive design) en desarrollo web y móvil?",
+   ops:["Un diseño que responde preguntas del usuario con IA","La capacidad de una interfaz de adaptarse a distintos tamaños de pantalla y dispositivos","Un patrón de diseño de base de datos","Un método de seguridad para aplicaciones"],
+   correcta:1,
+   pista:"Media queries en CSS son la herramienta principal para lograrlo.",
+   retro:"El diseño responsivo adapta la presentación y funcionalidad de una interfaz a distintos tamaños de pantalla (móvil, tableta, escritorio) usando CSS flexible, grids, media queries y unidades relativas. Es esencial para la experiencia del usuario en dispositivos móviles."},
+
+  {id:27,mod:"M3",modNom:"Módulo III · e-Learning",b:0,m:4,
+   enunciado:"¿Qué es una plataforma e-learning y cuál es el estándar más usado para contenidos?",
+   ops:["Un servidor de archivos; el estándar es FTP","Un sistema de gestión del aprendizaje en línea (LMS); el estándar más usado para contenidos interoperables es SCORM","Un sistema de videoconferencia; el estándar es WebRTC","Un CMS para blogs educativos; no hay estándar definido"],
+   correcta:1,
+   pista:"Moodle es el LMS de código abierto más popular. SCORM empaqueta los cursos.",
+   retro:"Un LMS (Learning Management System) como Moodle gestiona cursos, usuarios, actividades y seguimiento del aprendizaje en línea. SCORM (Sharable Content Object Reference Model) es el estándar más extendido para empaquetar contenido educativo interoperable entre plataformas."},
+
+  {id:28,mod:"M3",modNom:"Módulo III · e-Learning",b:1.5,m:4,
+   enunciado:"¿Cuál es la función del protocolo HTTPS y por qué es obligatorio en plataformas educativas con datos de usuarios?",
+   ops:["HTTPS acelera la carga de páginas; es opcional en plataformas educativas","HTTPS cifra la comunicación cliente-servidor con TLS/SSL, protegiendo datos en tránsito; es obligatorio cuando se transmiten datos personales o credenciales","HTTPS es solo para sitios de e-commerce, no para educativas","HTTPS gestiona sesiones de usuario; es recomendable pero no necesario"],
+   correcta:1,
+   pista:"HTTPS = HTTP + TLS. El candado verde en el navegador lo indica.",
+   retro:"HTTPS cifra toda la comunicación mediante TLS/SSL, protegiendo los datos en tránsito de ataques de tipo man-in-the-middle. En plataformas con registro de usuarios, calificaciones y datos personales, HTTPS no es opcional: es un requisito legal y ético de seguridad."},
+
+  // ── Módulo IV: SO, Servicios, E-Commerce ──
+  {id:29,mod:"M4",modNom:"Módulo IV · Sistemas Operativos",b:-1.5,m:4,
+   enunciado:"¿Cuál es la función principal de un sistema operativo?",
+   ops:["Diseñar interfaces gráficas para aplicaciones","Gestionar los recursos de hardware y proporcionar servicios a las aplicaciones","Programar páginas web dinámicas","Administrar bases de datos relacionales"],
+   correcta:1,
+   pista:"El SO es el intermediario entre el hardware y el software de aplicación.",
+   retro:"El sistema operativo (SO) gestiona los recursos de hardware (CPU, memoria, disco, periféricos) y proporciona una capa de abstracción para que las aplicaciones puedan utilizarlos sin acceder directamente al hardware."},
+
+  {id:30,mod:"M4",modNom:"Módulo IV · Sistemas Operativos",b:0,m:4,
+   enunciado:"En sistemas Linux, ¿qué hace el comando 'chmod 755 archivo.sh'?",
+   ops:["Crea una copia del archivo","Cambia el propietario del archivo","Establece permisos: lectura, escritura y ejecución para el propietario; lectura y ejecución para grupo y otros","Elimina todos los permisos del archivo"],
+   correcta:2,
+   pista:"chmod modifica permisos. 7=rwx (4+2+1), 5=r-x (4+0+1).",
+   retro:"chmod 755: 7 (propietario: rwx = leer+escribir+ejecutar), 5 (grupo: r-x = leer+ejecutar), 5 (otros: r-x). Es el permiso típico para scripts ejecutables en Linux que deben ser leídos por todos pero modificados solo por el dueño."},
+
+  {id:31,mod:"M4",modNom:"Módulo IV · Sistemas Operativos",b:1.5,m:4,
+   enunciado:"¿Qué diferencia existe entre virtualización y contenedores (como Docker)?",
+   ops:["No hay diferencia; Docker es simplemente una VM más pequeña","La virtualización crea máquinas virtuales con SO completo; los contenedores comparten el kernel del SO host, siendo más ligeros y rápidos","Los contenedores son más lentos que las VMs pero más seguros","La virtualización es solo para Windows; los contenedores solo para Linux"],
+   correcta:1,
+   pista:"Docker vs VirtualBox/VMware. El kernel compartido es la clave.",
+   retro:"Las VMs incluyen un SO completo (hipervisor + kernel propio), consumiendo más recursos. Los contenedores (Docker) comparten el kernel del SO host, arrancando en segundos con menor consumo de RAM y disco. Son ideales para microservicios y despliegues ágiles (CI/CD)."},
+
+  {id:32,mod:"M4",modNom:"Módulo IV · Instalación de Aplicaciones",b:0,m:4,
+   enunciado:"¿Qué es un servidor web y cuáles son los más populares?",
+   ops:["Un servidor que gestiona bases de datos; los más populares son MySQL y PostgreSQL","Un programa que recibe peticiones HTTP y devuelve recursos; los más populares son Apache y Nginx","Un servicio de correo electrónico; los más populares son Postfix y Exchange","Un servidor de archivos en red; los más populares son Samba y NFS"],
+   correcta:1,
+   pista:"Cuando escribes una URL en el navegador, tu petición llega a un servidor web.",
+   retro:"Un servidor web (Apache, Nginx, IIS) recibe peticiones HTTP/HTTPS de los clientes (navegadores) y responde con los recursos solicitados (páginas HTML, imágenes, datos JSON). Apache y Nginx dominan el mercado en entornos de producción."},
+
+  {id:33,mod:"M4",modNom:"Módulo IV · Instalación de Aplicaciones",b:0,m:4,
+   enunciado:"¿Qué es XAMPP y para qué se usa en desarrollo web?",
+   ops:["Un framework de JavaScript para desarrollo de interfaces","Un paquete que instala Apache, MySQL/MariaDB y PHP en un entorno local para desarrollo","Un sistema operativo basado en Linux para servidores","Un editor de código fuente multiplataforma"],
+   correcta:1,
+   pista:"XAMPP = X (multiplataforma) + Apache + MariaDB + PHP + Perl.",
+   retro:"XAMPP es una distribución de Apache que incluye Apache, MariaDB (MySQL), PHP y Perl preconfigurados para funcionar juntos en un entorno local (localhost). Es muy usado para desarrollo y pruebas de aplicaciones web PHP sin necesitar un servidor en la nube."},
+
+  {id:34,mod:"M4",modNom:"Módulo IV · Comercio Electrónico",b:-1.5,m:4,
+   enunciado:"¿Qué es el comercio electrónico (e-commerce)?",
+   ops:["La venta exclusiva de productos digitales por internet","La compra y venta de bienes y servicios a través de medios electrónicos, principalmente internet","Un sistema de gestión de inventario físico en tiendas","Un protocolo de pago bancario interbancario"],
+   correcta:1,
+   pista:"Amazon, Mercado Libre y tiendas virtuales son ejemplos de e-commerce.",
+   retro:"El comercio electrónico (e-commerce) engloba todas las transacciones comerciales (compra, venta, pago, distribución de información) realizadas por medios electrónicos. Incluye B2C (negocio a consumidor), B2B (negocio a negocio) y C2C (consumidor a consumidor)."},
+
+  {id:35,mod:"M4",modNom:"Módulo IV · Comercio Electrónico",b:0,m:4,
+   enunciado:"¿Qué es un carrito de compras en el contexto de e-commerce?",
+   ops:["Una base de datos que almacena el inventario del almacén","Un componente de software que permite al usuario acumular productos seleccionados antes de finalizar la compra","Un sistema de logística para rastrear envíos","Un protocolo de pago seguro en línea"],
+   correcta:1,
+   pista:"Es el equivalente digital del carrito físico de un supermercado.",
+   retro:"El carrito de compras es un componente de una tienda en línea que almacena temporalmente los productos seleccionados por el usuario (usando sesiones o bases de datos) hasta que decide finalizar la compra. Gestiona cantidades, precios y totales."},
+
+  {id:36,mod:"M4",modNom:"Módulo IV · Comercio Electrónico",b:1.5,m:4,
+   enunciado:"¿Cuál es la función de una pasarela de pagos (payment gateway) en e-commerce?",
+   ops:["Gestionar el inventario de la tienda en línea","Intermediar entre el sitio de e-commerce y los bancos/procesadores de pago, cifrando y autorizando transacciones","Diseñar la interfaz visual de la tienda","Administrar las cuentas de usuario de la plataforma"],
+   correcta:1,
+   pista:"PayPal, Stripe, Conekta y OpenPay son ejemplos de pasarelas de pago.",
+   retro:"La pasarela de pagos recibe los datos de la tarjeta del comprador (cifrados con TLS), los transmite al banco emisor para autorización y devuelve el resultado al sitio. Maneja el proceso de pago de forma segura sin que el comercio almacene datos de tarjetas (PCI-DSS compliance)."},
+
+  // ── Preguntas adicionales de mayor profundidad ──
+  {id:37,mod:"M2",modNom:"Módulo II · POO",b:0,m:4,
+   enunciado:"¿Qué es el polimorfismo en POO?",
+   ops:["La capacidad de una clase de tener múltiples constructores","La capacidad de objetos de distintas clases de responder al mismo mensaje o método de forma diferente","La herencia de propiedades privadas","La conversión automática de tipos de datos"],
+   correcta:1,
+   pista:"'Poli' = muchos, 'morfismo' = formas. El mismo método, distintas implementaciones.",
+   retro:"El polimorfismo permite que el mismo método (con el mismo nombre) se comporte de manera diferente según el objeto que lo invoca. Puede ser por herencia (sobrescritura de métodos) o por interfaces. Facilita el diseño extensible y el código abierto al cambio."},
+
+  {id:38,mod:"M3",modNom:"Módulo III · Desarrollo Web",b:1.5,m:4,
+   enunciado:"¿Qué diferencia hay entre autenticación y autorización en seguridad web?",
+   ops:["Son sinónimos; ambos verifican la identidad del usuario","Autenticación verifica quién eres (login); autorización determina qué tienes permitido hacer","Autenticación es para admins; autorización es para usuarios normales","Autenticación usa contraseñas; autorización usa certificados"],
+   correcta:1,
+   pista:"Authn = '¿Quién eres?'; Authz = '¿Qué puedes hacer?'",
+   retro:"Autenticación (AuthN): proceso de verificar la identidad (usuario + contraseña, token, biometría). Autorización (AuthZ): determina qué recursos o acciones tiene permitido el usuario autenticado (roles y permisos). Primero autenticas, luego autorizas."},
+
+  {id:39,mod:"M1",modNom:"Módulo I · Prog. Estructurada",b:1.5,m:4,
+   enunciado:"¿Qué es la complejidad algorítmica O(n) y O(n²)?",
+   ops:["O(n) es para ciclos simples y O(n²) es para funciones recursivas siempre","O(n) indica crecimiento lineal (un ciclo sobre n elementos); O(n²) indica crecimiento cuadrático (ciclos anidados), que escala mal con grandes conjuntos de datos","O(n) es mejor que O(1); O(n²) es el óptimo para ordenamiento","La notación O solo aplica a algoritmos de búsqueda"],
+   correcta:1,
+   pista:"Big O describe cómo crece el tiempo/espacio según el tamaño de la entrada.",
+   retro:"La notación Big O mide la eficiencia de un algoritmo. O(1) = constante, O(log n) = logarítmico, O(n) = lineal (un ciclo), O(n log n) = ordenamientos eficientes, O(n²) = cuadrático (ciclos anidados). Para grandes volúmenes de datos, O(n²) se vuelve ineficiente."},
+
+  {id:40,mod:"M4",modNom:"Módulo IV · Sistemas Operativos",b:1.5,m:4,
+   enunciado:"¿Qué es SSH y para qué se usa en administración de servidores?",
+   ops:["Un protocolo de transferencia de archivos no cifrado, usado para subir sitios web","Un protocolo de red cifrado que permite acceso remoto seguro a servidores y ejecución de comandos","Un servicio de correo electrónico empresarial","Un sistema de nombres de dominio para resolver IPs"],
+   correcta:1,
+   pista:"SSH reemplazó a Telnet. Usa cifrado asimétrico y puerto 22 por defecto.",
+   retro:"SSH (Secure Shell) es un protocolo que proporciona acceso remoto cifrado a servidores. Permite ejecutar comandos, transferir archivos (con SCP/SFTP) y crear túneles seguros. Usa criptografía de clave pública para autenticación, siendo mucho más seguro que Telnet."},
+
+  {id:41,mod:"M3",modNom:"Módulo III · Desarrollo Web",b:0,m:4,
+   enunciado:"¿Qué es JavaScript y cuál es su rol en el desarrollo web front-end?",
+   ops:["Un lenguaje de servidor como PHP para gestionar bases de datos","Un lenguaje de programación del lado del cliente que añade interactividad y dinamismo a las páginas web","Un preprocesador de CSS para estilos avanzados","Un lenguaje de marcado como HTML para estructurar contenido"],
+   correcta:1,
+   pista:"JS corre en el navegador (client-side). Puede modificar el DOM en tiempo real.",
+   retro:"JavaScript es el lenguaje de programación nativo de los navegadores web. En el front-end, permite manipular el DOM, responder a eventos del usuario, hacer peticiones AJAX (fetch/XMLHttpRequest) y crear interfaces interactivas sin recargar la página."},
+
+  {id:42,mod:"M2",modNom:"Módulo II · BD Avanzadas",b:0,m:4,
+   enunciado:"¿Cuál es la diferencia entre una base de datos SQL y una NoSQL?",
+   ops:["SQL almacena imágenes y NoSQL almacena texto","SQL usa tablas relacionales con esquema fijo; NoSQL usa modelos flexibles (documentos, clave-valor, grafos) sin esquema rígido","SQL solo funciona en Windows; NoSQL en Linux","No hay diferencia real en la práctica"],
+   correcta:1,
+   pista:"MongoDB (NoSQL) vs MySQL (SQL). Piensa en flexibilidad de estructura.",
+   retro:"SQL: tablas con esquema fijo, relaciones, ACID, ideal para datos estructurados (ej. MySQL, PostgreSQL). NoSQL: modelos variados (documentos como MongoDB, clave-valor como Redis, columnas como Cassandra), esquema flexible, escala horizontalmente, ideal para grandes volúmenes de datos no estructurados."},
+
+  {id:43,mod:"M1",modNom:"Módulo I · Prog. Estructurada",b:0,m:4,
+   enunciado:"¿Qué es un arreglo (array) en programación?",
+   ops:["Un tipo de función que retorna múltiples valores","Una estructura de datos que almacena colecciones de elementos del mismo tipo en posiciones indexadas","Un operador lógico para comparar valores","Un tipo de ciclo para recorrer listas"],
+   correcta:1,
+   pista:"Los elementos se acceden por su posición (índice), empezando generalmente en 0.",
+   retro:"Un arreglo es una estructura de datos que almacena múltiples valores del mismo tipo en posiciones consecutivas de memoria, accesibles mediante un índice. El primer elemento suele tener índice 0. Es fundamental en algoritmos de ordenamiento y búsqueda."},
+
+  {id:44,mod:"M4",modNom:"Módulo IV · Comercio Electrónico",b:0,m:4,
+   enunciado:"¿Qué es WooCommerce o PrestaShop en el contexto del comercio electrónico?",
+   ops:["Lenguajes de programación especializados en e-commerce","Plataformas o CMS especializados para crear tiendas en línea sin programar desde cero","Protocolos de pago bancario internacional","Herramientas de análisis de tráfico web"],
+   correcta:1,
+   pista:"WooCommerce es un plugin de WordPress; PrestaShop es una plataforma independiente.",
+   retro:"WooCommerce (plugin de WordPress) y PrestaShop son plataformas de e-commerce de código abierto que permiten crear tiendas en línea completas (catálogo, carrito, pagos, envíos) sin desarrollar todo desde cero. Reducen el tiempo de desarrollo considerablemente."},
+
+  {id:45,mod:"M3",modNom:"Módulo III · e-Learning",b:0,m:4,
+   enunciado:"¿Para qué se usa Moodle en el ámbito educativo?",
+   ops:["Para diseñar presentaciones en diapositivas digitales","Como sistema de gestión del aprendizaje (LMS) para crear cursos en línea, gestionar usuarios y realizar seguimiento del progreso","Para crear aplicaciones móviles educativas nativas","Como servidor de correo electrónico institucional"],
+   correcta:1,
+   pista:"CBT y muchas universidades usan Moodle como plataforma virtual.",
+   retro:"Moodle (Modular Object-Oriented Dynamic Learning Environment) es el LMS de código abierto más usado mundialmente. Permite crear cursos con foros, tareas, cuestionarios, videollamadas, calificaciones y reportes de progreso. Muchas instituciones educativas lo usan como plataforma oficial."},
+
+  {id:46,mod:"M2",modNom:"Módulo II · POO",b:1.5,m:4,
+   enunciado:"¿Qué son los patrones de diseño de software (Design Patterns)?",
+   ops:["Plantillas de diseño visual para interfaces de usuario","Soluciones reutilizables a problemas recurrentes en el diseño de software orientado a objetos","Estándares para comentar el código fuente","Herramientas automáticas de generación de código"],
+   correcta:1,
+   pista:"El libro 'Gang of Four' catalogó los patrones Singleton, Factory, Observer, etc.",
+   retro:"Los patrones de diseño son soluciones probadas y reutilizables a problemas comunes en diseño de software. Se clasifican en creacionales (Singleton, Factory), estructurales (Adapter, Decorator) y de comportamiento (Observer, Strategy). Mejoran la mantenibilidad y extensibilidad del código."},
+
+  {id:47,mod:"M4",modNom:"Módulo IV · Instalación de Servicios",b:1.5,m:4,
+   enunciado:"¿Qué es DNS y cuál es su función en redes e internet?",
+   ops:["Un sistema de cifrado de contraseñas en redes","Un sistema que traduce nombres de dominio (ej. google.com) a direcciones IP numéricas","Un protocolo de transferencia de archivos seguro","Un sistema de gestión de bases de datos en la nube"],
+   correcta:1,
+   pista:"Sin DNS tendrías que memorizar IPs como 142.250.80.78 en lugar de google.com.",
+   retro:"El DNS (Domain Name System) es el directorio telefónico de internet: traduce nombres de dominio legibles (google.com) a direcciones IP numéricas (142.250.80.78) que los routers necesitan para enrutar el tráfico. Sin DNS, habría que memorizar IPs para cada sitio."},
+
+  {id:48,mod:"M1",modNom:"Módulo I · BD Simples",b:1.5,m:4,
+   enunciado:"¿Qué hace la cláusula JOIN en SQL y cuáles son sus tipos principales?",
+   ops:["JOIN elimina duplicados de una tabla; los tipos son UNIQUE y DISTINCT","JOIN combina filas de dos o más tablas según una condición de relación; los tipos principales son INNER JOIN, LEFT JOIN, RIGHT JOIN y FULL JOIN","JOIN crea una nueva tabla; los tipos son CREATE y INSERT JOIN","JOIN indexa una tabla para búsquedas rápidas; los tipos son CLUSTERED y NON-CLUSTERED"],
+   correcta:1,
+   pista:"JOIN relaciona tablas. INNER devuelve solo coincidencias; LEFT devuelve todos los de la tabla izquierda.",
+   retro:"JOIN combina filas de múltiples tablas. INNER JOIN: solo filas con coincidencia en ambas tablas. LEFT JOIN: todas las filas de la tabla izquierda + coincidencias de la derecha (NULL si no hay). RIGHT JOIN: lo contrario. FULL JOIN: todas las filas de ambas tablas."},
+
+  {id:49,mod:"M3",modNom:"Módulo III · Aplicaciones Móviles",b:1.5,m:4,
+   enunciado:"¿Qué es el ciclo de vida de una Activity en Android?",
+   ops:["Los estados por los que pasa el SO Android desde el arranque hasta el apagado","Los métodos que se ejecutan en distintos momentos de la vida de una pantalla (Activity): onCreate, onStart, onResume, onPause, onStop, onDestroy","El proceso de publicación de una app en Google Play","Los permisos que debe solicitar una aplicación al sistema"],
+   correcta:1,
+   pista:"Cada vez que rotas la pantalla, la Activity se destruye y recrea.",
+   retro:"El ciclo de vida de una Activity define los estados que atraviesa una pantalla Android. onCreate() inicializa la Activity, onResume() es cuando está en primer plano, onPause()/onStop() cuando pasa a segundo plano, y onDestroy() al cerrarla. Gestionarlo correctamente evita pérdida de datos y fugas de memoria."},
+
+  {id:50,mod:"M4",modNom:"Módulo IV · Comercio Electrónico",b:1.5,m:4,
+   enunciado:"¿Qué es PCI-DSS y por qué es relevante para aplicaciones de comercio electrónico?",
+   ops:["Un framework de desarrollo de aplicaciones e-commerce desarrollado por Google","Un estándar de seguridad para el manejo de datos de tarjetas de pago, que protege contra fraudes y accesos no autorizados","Un protocolo de red para transacciones bancarias interbancarias","Un sistema de gestión de inventario para tiendas en línea"],
+   correcta:1,
+   pista:"PCI DSS = Payment Card Industry Data Security Standard.",
+   retro:"PCI-DSS es el estándar de seguridad de la industria de tarjetas de pago. Obliga a comercios que procesan tarjetas a cumplir controles de seguridad (cifrado, auditorías, control de acceso) para proteger los datos del tarjetahabiente. El incumplimiento puede generar multas y pérdida del derecho a procesar pagos."}
+];
+
+/* ════════════════════════════════════════════
+   ESTADO GLOBAL
+   ════════════════════════════════════════════ */
+const N = 3;          // hipótesis: 0=básico, 1=intermedio, 2=avanzado
+const THETA = [-1.5, 0, 1.5]; // valores theta por hipótesis
+const A = 1.5;
+const P_STOP = 0.80;
+const H_STOP = 0.6;
+const MIN_Q = 5;
+const MAX_Q = 50;
+
+let estado = {
+  belief: [1/3, 1/3, 1/3],  // distribución a priori uniforme
+  preguntaIdx: 0,
+  preguntasUsadas: new Set(),
+  historial: [],             // {pregunta, seleccionada, correcta, usoPista}
+  moduloStats: {M1:{ok:0,total:0}, M2:{ok:0,total:0}, M3:{ok:0,total:0}, M4:{ok:0,total:0}},
+  seleccionActual: null,
+  respondida: false,
+  pistaUsada: false,
+  nombre: ""
+};
+
+/* ── Bayesiana ── */
+function irt3pl(theta, b){
+  const c = 1/4; // 4 opciones → azar = 0.25
+  return c + (1-c)/(1+Math.exp(-A*(theta-b)));
+}
+
+function actualizarBelief(belief, pregunta, correcto){
+  const newBelief = belief.map((p,i)=>{
+    const pAcierto = irt3pl(THETA[i], pregunta.b);
+    const lik = correcto ? pAcierto : (1-pAcierto);
+    return p * lik;
+  });
+  const sum = newBelief.reduce((a,b)=>a+b,0);
+  return newBelief.map(p=>p/sum);
+}
+
+function entropia(belief){
+  return -belief.reduce((s,p)=> p>0 ? s+p*Math.log2(p) : s, 0);
+}
+
+function gananciaInfo(belief, pregunta){
+  const pAcierto = belief.reduce((s,p,i)=>s+p*irt3pl(THETA[i],pregunta.b),0);
+  const pFallo = 1-pAcierto;
+  const postAc = actualizarBelief(belief,pregunta,true);
+  const postFa = actualizarBelief(belief,pregunta,false);
+  return entropia(belief) - (pAcierto*entropia(postAc)+pFallo*entropia(postFa));
+}
+
+function seleccionarPregunta(){
+  const disponibles = BANCO.filter(q=>!estado.preguntasUsadas.has(q.id));
+  if(!disponibles.length) return null;
+  // calcular ganancia de info para cada candidata
+  const scored = disponibles.map(q=>({q, ig:gananciaInfo(estado.belief,q)}));
+  const maxIG = Math.max(...scored.map(s=>s.ig));
+  const empates = scored.filter(s=>Math.abs(s.ig-maxIG)<0.001);
+  // desempate: preferir módulos menos usados
+  const conts = {M1:0,M2:0,M3:0,M4:0};
+  estado.historial.forEach(h=>conts[h.pregunta.mod]++);
+  empates.sort((a,b)=>{
+    const da = conts[a.q.mod], db = conts[b.q.mod];
+    if(da!==db) return da-db;
+    return Math.random()-0.5;
+  });
+  return empates[0].q;
+}
+
+function debeTerminar(){
+  const H = entropia(estado.belief);
+  const maxP = Math.max(...estado.belief);
+  const n = estado.preguntaIdx;
+  if(n<MIN_Q) return false;
+  if(n>=MAX_Q) return true;
+  if(maxP>=P_STOP && H<H_STOP) return true;
+  const disponibles = BANCO.filter(q=>!estado.preguntasUsadas.has(q.id));
+  if(!disponibles.length) return true;
+  const mejorIG = Math.max(...disponibles.map(q=>gananciaInfo(estado.belief,q)));
+  if(n>=10 && mejorIG<0.02) return true;
+  return false;
+}
+
+/* ════════════════════════════════════════════
+   FLUJO UI
+   ════════════════════════════════════════════ */
+function iniciarExamen(){
+  estado.nombre = document.getElementById('input-nombre').value.trim() || "Estudiante";
+  document.getElementById('pantalla-bienvenida').style.display='none';
+  document.getElementById('pantalla-pregunta').style.display='block';
+  document.getElementById('hdr-badge').textContent='En progreso';
+  cargarPregunta();
+}
+
+function cargarPregunta(){
+  estado.seleccionActual = null;
+  estado.respondida = false;
+  estado.pistaUsada = false;
+
+  const q = seleccionarPregunta();
+  if(!q || debeTerminar()){
+    mostrarResultado(); return;
+  }
+
+  estado.preguntaActual = q;
+  estado.preguntasUsadas.add(q.id);
+
+  // Progreso
+  const pct = Math.round((estado.preguntaIdx/MAX_Q)*100);
+  document.getElementById('prog-label').textContent=`Pregunta ${estado.preguntaIdx+1} de ${MAX_Q}`;
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+
+  // Chips de nivel
+  const maxI = estado.belief.indexOf(Math.max(...estado.belief));
+  ['chip-basico','chip-inter','chip-avanz'].forEach((id,i)=>{
+    document.getElementById(id).className='chip '+(i===0?'chip-basico':i===1?'chip-intermedio':'chip-avanzado')+(maxI===i?' chip-activo':'');
+  });
+
+  // Meta
+  document.getElementById('q-num').textContent=`Pregunta ${estado.preguntaIdx+1}`;
+  document.getElementById('q-modulo').textContent=q.modNom;
+  const difEl=document.getElementById('q-dif');
+  if(q.b<0){difEl.textContent='Fácil';difEl.className='q-dificultad dif-facil';}
+  else if(q.b===0){difEl.textContent='Media';difEl.className='q-dificultad dif-media';}
+  else{difEl.textContent='Difícil';difEl.className='q-dificultad dif-dificil';}
+
+  // Enunciado
+  document.getElementById('q-enunciado').textContent=q.enunciado;
+
+  // Pista
+  document.getElementById('q-hint').textContent='💡 '+q.pista;
+  document.getElementById('q-hint').classList.remove('visible');
+  document.getElementById('btn-pista').style.display='inline-flex';
+  document.getElementById('btn-pista').disabled=false;
+
+  // Opciones
+  const opcDiv=document.getElementById('q-opciones');
+  opcDiv.innerHTML='';
+  const letras=['A','B','C','D'];
+  q.ops.forEach((op,i)=>{
+    const div=document.createElement('div');
+    div.className='opcion';
+    div.innerHTML=`<div class="opcion-letra">${letras[i]}</div><div class="opcion-texto">${op}</div>`;
+    div.addEventListener('click',()=>seleccionarOpcion(i));
+    opcDiv.appendChild(div);
+  });
+
+  // Retroalimentación
+  const retro=document.getElementById('q-retro');
+  retro.className='retroalimentacion';
+  retro.textContent='';
+
+  // Botones
+  document.getElementById('btn-confirmar').disabled=true;
+  document.getElementById('btn-confirmar').style.display='inline-flex';
+  document.getElementById('btn-siguiente').style.display='none';
+
+  // Barras bayesianas
+  actualizarBarrasBayes();
+}
+
+function seleccionarOpcion(i){
+  if(estado.respondida) return;
+  estado.seleccionActual=i;
+  document.querySelectorAll('.opcion').forEach((el,j)=>{
+    el.className='opcion'+(j===i?' seleccionada':'');
+  });
+  document.getElementById('btn-confirmar').disabled=false;
+}
+
+function mostrarPista(){
+  document.getElementById('q-hint').classList.add('visible');
+  document.getElementById('btn-pista').disabled=true;
+  estado.pistaUsada=true;
+}
+
+function confirmarRespuesta(){
+  if(estado.seleccionActual===null || estado.respondida) return;
+  estado.respondida=true;
+
+  const q=estado.preguntaActual;
+  const correcto=estado.seleccionActual===q.correcta;
+
+  // Aplicar clases visuales
+  const opcEls=document.querySelectorAll('.opcion');
+  opcEls.forEach((el,i)=>{
+    el.classList.add('bloqueada');
+    if(i===q.correcta) el.classList.add(correcto&&i===estado.seleccionActual?'correcta':'correcta-ref');
+    else if(i===estado.seleccionActual) el.classList.add('incorrecta');
+  });
+
+  // Retroalimentación
+  const retro=document.getElementById('q-retro');
+  if(correcto){
+    retro.className='retroalimentacion retro-correcto visible';
+    retro.innerHTML=`<span class="retro-icono">✓</span> <strong>¡Correcto!</strong> ${q.retro}`;
+  } else {
+    retro.className='retroalimentacion retro-incorrecto visible';
+    retro.innerHTML=`<span class="retro-icono">✗</span> <strong>Incorrecto.</strong> La respuesta correcta era <strong>${['A','B','C','D'][q.correcta]}</strong>. ${q.retro}`;
+  }
+
+  // Actualizar creencia bayesiana
+  estado.belief=actualizarBelief(estado.belief,q,correcto);
+
+  // Stats por módulo
+  estado.moduloStats[q.mod].total++;
+  if(correcto) estado.moduloStats[q.mod].ok++;
+
+  // Historial
+  estado.historial.push({pregunta:q, seleccionada:estado.seleccionActual, correcta:correcto, usoPista:estado.pistaUsada});
+
+  estado.preguntaIdx++;
+  actualizarBarrasBayes();
+
+  // Botones
+  document.getElementById('btn-confirmar').style.display='none';
+  document.getElementById('btn-pista').style.display='none';
+  document.getElementById('btn-siguiente').style.display='inline-flex';
+}
+
+function siguientePregunta(){
+  if(debeTerminar()){
+    mostrarResultado();
+  } else {
+    cargarPregunta();
+  }
+}
+
+function actualizarBarrasBayes(){
+  const b=estado.belief;
+  ['basico','inter','avanz'].forEach((id,i)=>{
+    const pct=Math.round(b[i]*100);
+    document.getElementById('bar-'+id).style.width=pct+'%';
+    document.getElementById('pct-'+id).textContent=pct+'%';
+  });
+}
+
+/* ════════════════════════════════════════════
+   PANTALLA DE RESULTADO
+   ════════════════════════════════════════════ */
+function mostrarResultado(){
+  document.getElementById('pantalla-pregunta').style.display='none';
+  document.getElementById('pantalla-resultado').style.display='block';
+  document.getElementById('hdr-badge').textContent='Completado';
+
+  const b=estado.belief;
+  const maxI=b.indexOf(Math.max(...b));
+  const niveles=['Básico','Intermedio','Avanzado'];
+  const nivelBadgeClass=['nivel-basico-b','nivel-intermedio-b','nivel-avanzado-b'];
+
+  // Nivel badge
+  const badge=document.getElementById('res-nivel-badge');
+  badge.textContent='Nivel '+niveles[maxI];
+  badge.className='resultado-nivel-badge '+nivelBadgeClass[maxI];
+
+  // Nombre
+  document.getElementById('res-nombre').textContent='Resultado para: '+estado.nombre;
+  document.getElementById('res-titulo').textContent='Diagnóstico finalizado';
+
+  // Puntaje global
+  const total=estado.historial.length;
+  const correctas=estado.historial.filter(h=>h.correcta).length;
+  const pct=total>0?Math.round((correctas/total)*100):0;
+  document.getElementById('score-num').textContent=pct+'%';
+
+  // Animación arco SVG
+  const circ=2*Math.PI*55; // 345.4
+  const offset=circ-(pct/100)*circ;
+  setTimeout(()=>{
+    document.getElementById('score-arc').style.strokeDashoffset=offset;
+    document.getElementById('score-arc').style.transition='stroke-dashoffset 1.2s ease';
+    document.getElementById('score-arc').style.stroke=
+      pct>=70?'#1a5c32':pct>=50?'#d97706':'#c0392b';
+  },200);
+
+  // Confianza
+  const H=entropia(b);
+  const confianza=H<0.6?'alta':H<1.0?'media':'baja';
+  document.getElementById('confianza-txt-titulo').textContent=
+    `Diagnóstico con confianza ${confianza}`;
+  document.getElementById('confianza-nota').style.background=
+    confianza==='alta'?'var(--verde-s)':confianza==='media'?'#fffbeb':'#fff1f2';
+  document.getElementById('confianza-txt-sub').textContent=
+    confianza==='alta'
+      ? `El sistema respondió ${total} preguntas y alcanzó suficiente certeza sobre tu nivel.`
+      : `Respondiste ${total} preguntas. Más preguntas aumentarían la precisión del diagnóstico.`;
+
+  // Barras por módulo
+  const modInfo={M1:'📐 Módulo I · Prog. Estructurada y BD',M2:'🧩 Módulo II · POO y BD Avanzadas',
+                 M3:'🌐 Módulo III · Web, Móvil y e-Learning',M4:'⚙️ Módulo IV · SO, Servicios y E-Commerce'};
+  const barrasDiv=document.getElementById('modulos-barras');
+  barrasDiv.innerHTML='';
+  Object.keys(modInfo).forEach(mod=>{
+    const s=estado.moduloStats[mod];
+    const p=s.total>0?Math.round((s.ok/s.total)*100):null;
+    const color=p===null?'#9ca3af':p>=70?'var(--verde)':p>=50?'#d97706':'#c0392b';
+    barrasDiv.innerHTML+=`
+      <div class="modulo-barra-wrap">
+        <div class="modulo-barra-label">
+          <span style="font-size:.83rem;color:var(--gris-o)">${modInfo[mod]}</span>
+          <span style="font-size:.83rem;font-weight:700;color:${color}">${p!==null?p+'%':'Sin datos'}</span>
+        </div>
+        <div class="modulo-barra-track">
+          <div class="modulo-barra-fill" style="width:${p||0}%;background:${color};transition:width 1s ease .2s;"></div>
+        </div>
+        <div style="font-size:.73rem;color:var(--gris-m);margin-top:3px">${s.ok} correctas de ${s.total} preguntas respondidas</div>
+      </div>`;
+  });
+
+  // Fortalezas y áreas a mejorar
+  const fuertes=[], mejorar=[];
+  const topicos={
+    M1:['Algoritmos y diagramas de flujo','Programación estructurada','Bases de datos simples (SQL básico)'],
+    M2:['Programación Orientada a Objetos','Herencia, encapsulamiento y polimorfismo','Bases de datos avanzadas y ORM'],
+    M3:['Desarrollo web (HTML/CSS/JS)','Aplicaciones móviles','Plataformas e-learning y HTTP'],
+    M4:['Administración de SO Linux/Windows','Instalación de servidores web','Comercio electrónico y seguridad']
+  };
+  Object.keys(modInfo).forEach(mod=>{
+    const s=estado.moduloStats[mod];
+    if(s.total===0) return;
+    const p=Math.round((s.ok/s.total)*100);
+    topicos[mod].forEach(t=>{
+      if(p>=70) fuertes.push({mod,texto:t,pct:p});
+      else if(p<50) mejorar.push({mod,texto:t,pct:p});
+    });
+  });
+
+  const resF=document.getElementById('res-fortalezas');
+  resF.innerHTML='<h4>✅ Puntos fuertes</h4>';
+  if(fuertes.length){
+    fuertes.forEach(f=>{
+      resF.innerHTML+=`<div class="res-modulo"><span>${f.texto}</span><span class="res-modulo-pct res-pct-verde">${f.pct}%</span></div>`;
+    });
+  } else {
+    resF.innerHTML+='<div class="res-modulo"><span style="color:var(--gris-m);font-size:.85rem">Continúa practicando para consolidar tus fortalezas.</span></div>';
+  }
+
+  const resM=document.getElementById('res-mejorar');
+  resM.innerHTML='<h4>📌 Áreas a reforzar</h4>';
+  if(mejorar.length){
+    mejorar.forEach(m=>{
+      resM.innerHTML+=`<div class="res-modulo"><span>${m.texto}</span><span class="res-modulo-pct res-pct-rojo">${m.pct}%</span></div>`;
+    });
+  } else {
+    resM.innerHTML+='<div class="res-modulo"><span style="color:var(--gris-m);font-size:.85rem">¡Buen desempeño generalizado!</span></div>';
+  }
+
+  // Recomendaciones
+  const recoms=generarRecomendaciones(maxI,pct);
+  const recomDiv=document.getElementById('res-recomendaciones');
+  recomDiv.innerHTML=recoms.map(r=>`<div class="recom-item">${r}</div>`).join('');
+
+  // Detalle historial
+  const detDiv=document.getElementById('detalle-lista');
+  detDiv.innerHTML=estado.historial.map((h,i)=>`
+    <div class="detalle-row">
+      <div class="detalle-icono ${h.correcta?'d-ok':'d-err'}">${h.correcta?'✓':'✗'}</div>
+      <div class="detalle-texto">
+        <strong>P${i+1} (${h.pregunta.modNom}):</strong> ${h.pregunta.enunciado.substring(0,80)}...
+        ${h.usoPista?'<span style="font-size:.72rem;color:#92400e;margin-left:6px">💡 usó pista</span>':''}
+      </div>
+    </div>`).join('');
+}
+
+function generarRecomendaciones(nivelIdx, pct){
+  const recs=[];
+  const mods=estado.moduloStats;
+  if(nivelIdx===0||pct<50){
+    recs.push('🔁 <strong>Repasa los fundamentos:</strong> dedica tiempo extra a algoritmos, pseudocódigo y estructuras de control del Módulo I.');
+    recs.push('📖 <strong>Practica ejercicios básicos</strong> de programación estructurada antes de pasar a POO.');
+  }
+  if(mods.M2.total>0 && mods.M2.ok/mods.M2.total<0.5){
+    recs.push('🧩 <strong>Refuerza POO:</strong> practica creando clases, objetos, herencia y polimorfismo en tu lenguaje de preferencia (Java, Python o C++).');
+  }
+  if(mods.M3.total>0 && mods.M3.ok/mods.M3.total<0.6){
+    recs.push('🌐 <strong>Práctica web:</strong> crea proyectos pequeños con HTML, CSS y JavaScript. Configura Moodle en localhost para familiarizarte con e-learning.');
+  }
+  if(mods.M4.total>0 && mods.M4.ok/mods.M4.total<0.6){
+    recs.push('⚙️ <strong>Administración de sistemas:</strong> instala una VM con Linux Ubuntu y practica comandos básicos, instalación de Apache y MySQL.');
+  }
+  if(nivelIdx===2&&pct>=80){
+    recs.push('🚀 <strong>Nivel avanzado alcanzado:</strong> considera profundizar en seguridad web (OWASP), patrones de diseño y arquitecturas de microservicios.');
+  }
+  if(estado.historial.filter(h=>h.usoPista).length>5){
+    recs.push('💡 <strong>Trabajaste con muchas pistas:</strong> intenta resolver ejercicios de práctica sin apoyo para fortalecer tu razonamiento autónomo.');
+  }
+  recs.push('📅 <strong>Siguiente paso:</strong> el examen profesional evaluará competencias prácticas. Repasa el plan de estudios del CBT y solicita a tu docente asesoría en los temas con menor dominio.');
+  return recs;
+}
+
+function toggleDetalle(){
+  const d=document.getElementById('detalle-lista');
+  const btn=document.querySelector('.detalle-toggle');
+  d.classList.toggle('abierta');
+  btn.textContent=d.classList.contains('abierta')?'Ocultar detalle ▲':'Ver detalle de respuestas ▼';
+}
+
+function reiniciar(){
+  estado={
+    belief:[1/3,1/3,1/3],
+    preguntaIdx:0,
+    preguntasUsadas:new Set(),
+    historial:[],
+    moduloStats:{M1:{ok:0,total:0},M2:{ok:0,total:0},M3:{ok:0,total:0},M4:{ok:0,total:0}},
+    seleccionActual:null,
+    respondida:false,
+    pistaUsada:false,
+    nombre:""
+  };
+  document.getElementById('pantalla-resultado').style.display='none';
+  document.getElementById('pantalla-bienvenida').style.display='block';
+  document.getElementById('hdr-badge').textContent='Preparación';
+  document.getElementById('input-nombre').value='';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
